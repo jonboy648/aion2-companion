@@ -42,8 +42,8 @@
   },
   {
    "path": "web/public/engine/aion2c.zip",
-   "sha256": "E14415460288A42A1C5DC54B2CBD9CBA8565A4C42F27F16577F0C4021D39EBD3",
-   "why": "Required browser-engine source archive;42 entries match app sources;review docs/data/2026-11-06-allocation-preflight-sync.md sha256 4f9b7be299af7e34f83a55b399c28705d10e8d9ca1d9c67248ee5ed0927707bf"
+   "sha256": "85C42FFF03CB5F0C4F3DEF6E61DA3F847A19869CF544F7B21E8447412FE0F65C",
+   "why": "Required browser engine; source parity verified in docs/data/2026-12-12-chain-rank-validation.md sha256 f772af0c05451d03016e33a7019b6ab7fb62d76925fd74f2d73ca03f79fc424d"
   },
   {
    "path": "web/public/engine/classes/chanter.json",

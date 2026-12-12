@@ -39,6 +39,20 @@ def test_chain_followups_do_not_triple_the_heads_point_cost():
     assert response["allocation_resources"]["rank_cost"] == {"skill": 9, "stigma": 0}
 
 
+def test_negative_chain_rank_is_reported_without_changing_the_input():
+    build = {
+        "name": "invalid chain", "region": "global", "level": 45,
+        "class_key": "assassin",
+        "skill_ranks": {"quick-slice": 7, "breaking-slice": -1},
+    }
+    before = deepcopy(build)
+    ledger = webapi.level_progression(build)["allocation_resources"]
+    assert any("breaking-slice" in issue and "negative rank" in issue
+               for issue in ledger["issues"])
+    assert ledger["rank_cost"] == {"skill": None, "stigma": 0}
+    assert build == before
+
+
 def test_reported_rank_above_paid_cost_table_does_not_become_a_capped_refund():
     ledger = webapi.level_progression({
         "name": "reported bonus", "region": "global", "level": 45,
