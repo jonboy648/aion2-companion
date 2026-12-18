@@ -1,0 +1,23 @@
+name: PR engine checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  allocation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Validate allocation and browser engine imports
+        working-directory: app
+        run: python -m pytest tests/test_allocation_resources.py tests/test_engine_qt_free.py -q

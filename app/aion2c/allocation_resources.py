@@ -14,15 +14,16 @@ def inspect_allocations(gd: GameData, build: CharacterBuild) -> dict:
             rank_cost = {"skill": None, "stigma": None}
             issues.append(f"{key}: skill and point currency are unknown.")
             continue
-        if rank_owner(gd, skill) is not None:
-            continue
         stigma = skill.kind == SkillKind.STIGMA
         pool, costs = ("stigma", STIGMA_POINT_COST) if stigma else ("skill", SKILL_POINT_COST)
-        gate = rank_gate(skill, rank)
         if rank < 0:
             rank_cost[pool] = None
             issues.append(f"{key}: a negative rank is not purchased investment.")
-        elif stigma and not stigma_unlock(gd, build).unlocked:
+            continue
+        if rank_owner(gd, skill) is not None:
+            continue
+        gate = rank_gate(skill, rank)
+        if stigma and not stigma_unlock(gd, build).unlocked:
             rank_cost[pool] = None
             issues.append(f"{key}: stigma system is not unlocked.")
         elif build.region != "global":
